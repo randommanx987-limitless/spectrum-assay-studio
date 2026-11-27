@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Analytical techniques are plugins: one entry in `src/lib/analyses/registry.ts` (+ a component in `src/components/analyses/`). Navigation, the `/analyses/$moduleId` page and the assistant pick them up — never add a per-technique route. Why: adding UV–Vis/FTIR/DSC must be one-file work.
+- Pure calculations live in `src/lib/calc/*.ts` with tests in `src/test/calc.test.ts`; components never compute inline. Why: calculations must be verifiable.
+- Modules publish verified results via `useEvidence().publish()`; the AI only sees that evidence packet. Why: the model narrates, never computes.
+- AI uses any OpenAI-compatible `/chat/completions` server (Ollama, LM Studio, llama.cpp, vLLM, TGI, HF). Browser mode calls the user's local server directly (deployed servers cannot reach localhost); hosted mode proxies via `serverChat` using secrets AI_BASE_URL / AI_MODEL / AI_API_KEY.
+- Every model answer passes `checkGrounding` (numbers must exist in evidence, forbidden regulatory claims blocked) with one repair retry, else the deterministic summary.
+- Thresholds (f2 gates, LOD/LOQ basis, S1) are provisional and must be human-verified against official texts.
