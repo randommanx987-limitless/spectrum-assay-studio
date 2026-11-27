@@ -40,3 +40,30 @@ describe("AI grounding", () => {
     expect(checkGrounding("The batch is approved for release.", packet).ok).toBe(false);
   });
 });
+
+import { dissRateReport, parseThermal, pigmentReport, pk2Report, thermalReport, val } from "@/lib/calc/datasets";
+
+describe("Reference datasets", () => {
+  it("treats -8888 as missing", () => { expect(val("-8888")).toBeNaN(); expect(val("0.5")).toBe(0.5); });
+  it("TGA: temperature at 5% loss and residue", () => {
+    const rows = Array.from({ length: 101 }, (_, i) => ({ time: String(i), temperature: String(25 + i * 10), weight_mg: String(10 - i * 0.05), weight_pcnt: String(100 - i * 0.5), heat_flow: "1" }));
+    const r = thermalReport(parseThermal(rows));
+    expect(r.t5).toBeCloseTo(125); // 5% lost after 10 steps
+    expect(r.residuePct).toBeCloseTo(50);
+    expect(r.dtgPeak).toBeCloseTo(0.05);
+  });
+  it("pK2: RMSE of residuals", () => {
+    const pts = [1, 2, 3].map((i) => ({ tempC: i * 10, salinity: 35, targetSp: 35, pK2: 9 + i / 10, pK2Model: 9, residual: i === 2 ? 0.02 : -0.02 }));
+    expect(pk2Report(pts).rmse).toBeCloseTo(0.02);
+  });
+  it("Dissolution rates: group mean and slope vs saturation", () => {
+    const pts = [0.5, 1, 2].map((a) => ({ organism: "Coral", species: "x", tempC: 10, aragSat: a, rate: 2 * a - 1 }));
+    const g = dissRateReport(pts).groups[0]!;
+    expect(g.slope).toBeCloseTo(2); expect(g.n).toBe(3);
+  });
+  it("Pigments: dominant marker per sample ignores missing", () => {
+    const s = (fuco: number, zea: number) => ({ id: "a", station: "S", depthM: 0, date: "1", tacc: 1, values: { tot_chl_a: 1, fuco, zea, perid: NaN } });
+    const r = pigmentReport([s(0.3, 0.1), s(0.1, 0.4), s(0.5, NaN)]);
+    expect(r.dominance).toEqual([["Diatoms", 2], ["Cyanobacteria", 1]]);
+  });
+});

@@ -33,7 +33,7 @@ export interface ModuleEvidence {
   moduleId: string;
   title: string;
   updatedAt: string;
-  dataset: "synthetic demo" | "imported file";
+  dataset: "synthetic demo" | "imported file" | "reference dataset";
   items: EvidenceItem[];
   flags: string[];
 }

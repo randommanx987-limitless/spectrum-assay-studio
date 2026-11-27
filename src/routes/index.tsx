@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Overview · PharmaLab" },
-      { name: "description", content: "Unified workspace for HPLC, dissolution and upcoming UV–Vis, FTIR and DSC analyses." },
+      { name: "description", content: "Unified workspace for HPLC, dissolution, UV–Vis and DSC/TGA analyses." },
       { property: "og:title", content: "Overview · PharmaLab" },
       { property: "og:description", content: "Unified workspace for pharmaceutical formulation data." },
       { property: "og:type", content: "website" },
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 function Overview() {
   const { evidence } = useEvidence();
   const available = MODULES.filter((m) => m.status === "available");
-  const planned = MODULES.filter((m) => m.status === "planned");
+  
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader eyebrow="Workspace" title="Formulation data, analysed the same way every time"
@@ -43,21 +43,8 @@ function Overview() {
           </Link>
         ))}
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <Panel title="Coming modules" subtitle="Each plugs into the same import → calculate → report → AI pipeline">
-          <ul className="divide-y">
-            {planned.map((m) => (
-              <li key={m.id}>
-                <Link to="/analyses/$moduleId" params={{ moduleId: m.id }} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-3 hover:text-primary">
-                  <m.icon className="size-4 text-muted-foreground" />
-                  <span className="min-w-0"><span className="block truncate text-sm font-medium">{m.name}</span><span className="block truncate text-xs text-muted-foreground">{m.description}</span></span>
-                  <span className="text-xs text-muted-foreground">{m.category}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-        <div className="flex flex-col gap-4">
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="contents">
           <Link to="/settings/ai" className="rounded-lg border bg-sidebar p-5 text-sidebar-foreground shadow-card hover:bg-sidebar-accent">
             <Plug className="mb-3 size-5 text-sidebar-primary" />
             <p className="font-semibold text-sidebar-accent-foreground">Connect your Hugging Face model</p>
