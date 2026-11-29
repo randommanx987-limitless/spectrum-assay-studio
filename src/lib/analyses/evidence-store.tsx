@@ -4,6 +4,7 @@ import type { ModuleEvidence } from "./types";
 interface Ctx {
   evidence: Record<string, ModuleEvidence>;
   publish: (e: ModuleEvidence) => void;
+  clear: (moduleId: string) => void;
 }
 const EvidenceContext = createContext<Ctx | null>(null);
 
@@ -13,11 +14,15 @@ export function EvidenceProvider({ children }: { children: ReactNode }) {
   const publish = useCallback((e: ModuleEvidence) => {
     setEvidence((prev) => {
       const old = prev[e.moduleId];
-      if (old && JSON.stringify(old.items) === JSON.stringify(e.items) && old.flags.join() === e.flags.join()) return prev;
+      if (old && old.dataset === e.dataset && JSON.stringify(old.inputs) === JSON.stringify(e.inputs) && JSON.stringify(old.items) === JSON.stringify(e.items) && old.flags.join() === e.flags.join()) return prev;
       return { ...prev, [e.moduleId]: e };
     });
   }, []);
-  const value = useMemo(() => ({ evidence, publish }), [evidence, publish]);
+  const clear = useCallback((moduleId: string) => setEvidence((prev) => {
+    if (!prev[moduleId]) return prev;
+    const next = { ...prev }; delete next[moduleId]; return next;
+  }), []);
+  const value = useMemo(() => ({ evidence, publish, clear }), [evidence, publish, clear]);
   return <EvidenceContext.Provider value={value}>{children}</EvidenceContext.Provider>;
 }
 

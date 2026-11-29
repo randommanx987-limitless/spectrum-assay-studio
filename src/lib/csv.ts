@@ -14,6 +14,7 @@ export function parseTable(text: string): Record<string, string>[] {
 }
 
 export const num = (v: string | undefined): number => {
-  const n = Number((v ?? "").replace(",", "."));
+  if (!v?.trim()) return NaN;
+  const n = Number(v.trim().replace(",", "."));
   return Number.isFinite(n) ? n : NaN;
 };

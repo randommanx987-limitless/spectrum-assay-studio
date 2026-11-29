@@ -19,7 +19,7 @@ export default function DscModule() {
   useEffect(() => {
     const r = res?.r; if (!r) return;
     const e: ModuleEvidence = {
-      moduleId: "dsc", title: "Thermal analysis (TGA/DSC)", dataset: ds.source, updatedAt: new Date().toISOString(),
+      moduleId: "dsc-dataset", title: "Thermal analysis (TGA/DSC)", dataset: ds.source, updatedAt: new Date().toISOString(),
       items: [
         { id: "T1", label: "Temperature range start", value: +r.tempRange[0].toFixed(1), unit: "°C" },
         { id: "T2", label: "Temperature range end", value: +r.tempRange[1].toFixed(1), unit: "°C" },

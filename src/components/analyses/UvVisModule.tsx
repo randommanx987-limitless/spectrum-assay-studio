@@ -22,7 +22,7 @@ export default function UvVisModule() {
   useEffect(() => {
     const r = res?.r; if (!r) return;
     const e: ModuleEvidence = {
-      moduleId: "uv-vis", title: "UV–Vis spectrophotometric pK2", dataset: ds.source, updatedAt: new Date().toISOString(),
+      moduleId: "uv-vis-dataset", title: "UV–Vis spectrophotometric pK2", dataset: ds.source, updatedAt: new Date().toISOString(),
       items: [
         { id: "U1", label: "Measurements", value: r.n },
         { id: "U2", label: "Lowest temperature", value: +r.tempRange[0].toFixed(2), unit: "°C" },
