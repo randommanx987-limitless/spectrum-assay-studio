@@ -10,19 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedBatchesRouteImport } from './routes/_authenticated/batches'
+import { Route as AuthenticatedComparisonRouteImport } from './routes/_authenticated/comparison'
 import { Route as AnalysesModuleIdRouteImport } from './routes/analyses.$moduleId'
 import { Route as SettingsAiRouteImport } from './routes/settings.ai'
+import { Route as AuthenticatedBatchesBatchIdRouteImport } from './routes/_authenticated/batches_.$batchId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedBatchesRoute = AuthenticatedBatchesRouteImport.update({
+  id: '/batches',
+  path: '/batches',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedComparisonRoute = AuthenticatedComparisonRouteImport.update({
+  id: '/comparison',
+  path: '/comparison',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AnalysesModuleIdRoute = AnalysesModuleIdRouteImport.update({
   id: '/analyses/$moduleId',
@@ -34,37 +58,84 @@ const SettingsAiRoute = SettingsAiRouteImport.update({
   path: '/settings/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBatchesBatchIdRoute =
+  AuthenticatedBatchesBatchIdRouteImport.update({
+    id: '/batches_/$batchId',
+    path: '/batches/$batchId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
+  '/batches': typeof AuthenticatedBatchesRoute
+  '/comparison': typeof AuthenticatedComparisonRoute
   '/analyses/$moduleId': typeof AnalysesModuleIdRoute
   '/settings/ai': typeof SettingsAiRoute
+  '/batches/$batchId': typeof AuthenticatedBatchesBatchIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
+  '/batches': typeof AuthenticatedBatchesRoute
+  '/comparison': typeof AuthenticatedComparisonRoute
   '/analyses/$moduleId': typeof AnalysesModuleIdRoute
   '/settings/ai': typeof SettingsAiRoute
+  '/batches/$batchId': typeof AuthenticatedBatchesBatchIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
+  '/_authenticated/batches': typeof AuthenticatedBatchesRoute
+  '/_authenticated/comparison': typeof AuthenticatedComparisonRoute
   '/analyses/$moduleId': typeof AnalysesModuleIdRoute
   '/settings/ai': typeof SettingsAiRoute
+  '/_authenticated/batches_/$batchId': typeof AuthenticatedBatchesBatchIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/assistant' | '/analyses/$moduleId' | '/settings/ai'
+  fullPaths:
+    | '/'
+    | '/assistant'
+    | '/auth'
+    | '/batches'
+    | '/comparison'
+    | '/analyses/$moduleId'
+    | '/settings/ai'
+    | '/batches/$batchId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/assistant' | '/analyses/$moduleId' | '/settings/ai'
-  id: '__root__' | '/' | '/assistant' | '/analyses/$moduleId' | '/settings/ai'
+  to:
+    | '/'
+    | '/assistant'
+    | '/auth'
+    | '/batches'
+    | '/comparison'
+    | '/analyses/$moduleId'
+    | '/settings/ai'
+    | '/batches/$batchId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/assistant'
+    | '/auth'
+    | '/_authenticated/batches'
+    | '/_authenticated/comparison'
+    | '/analyses/$moduleId'
+    | '/settings/ai'
+    | '/_authenticated/batches_/$batchId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AssistantRoute: typeof AssistantRoute
+  AuthRoute: typeof AuthRoute
   AnalysesModuleIdRoute: typeof AnalysesModuleIdRoute
   SettingsAiRoute: typeof SettingsAiRoute
 }
@@ -78,12 +149,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/assistant': {
       id: '/assistant'
       path: '/assistant'
       fullPath: '/assistant'
       preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/batches': {
+      id: '/_authenticated/batches'
+      path: '/batches'
+      fullPath: '/batches'
+      preLoaderRoute: typeof AuthenticatedBatchesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/comparison': {
+      id: '/_authenticated/comparison'
+      path: '/comparison'
+      fullPath: '/comparison'
+      preLoaderRoute: typeof AuthenticatedComparisonRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/analyses/$moduleId': {
       id: '/analyses/$moduleId'
@@ -99,12 +198,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsAiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/batches_/$batchId': {
+      id: '/_authenticated/batches_/$batchId'
+      path: '/batches/$batchId'
+      fullPath: '/batches/$batchId'
+      preLoaderRoute: typeof AuthenticatedBatchesBatchIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBatchesRoute: typeof AuthenticatedBatchesRoute
+  AuthenticatedComparisonRoute: typeof AuthenticatedComparisonRoute
+  AuthenticatedBatchesBatchIdRoute: typeof AuthenticatedBatchesBatchIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBatchesRoute: AuthenticatedBatchesRoute,
+  AuthenticatedComparisonRoute: AuthenticatedComparisonRoute,
+  AuthenticatedBatchesBatchIdRoute: AuthenticatedBatchesBatchIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AssistantRoute: AssistantRoute,
+  AuthRoute: AuthRoute,
   AnalysesModuleIdRoute: AnalysesModuleIdRoute,
   SettingsAiRoute: SettingsAiRoute,
 }
